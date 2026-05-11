@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Coronel - Enrolamiento</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004B87;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bars" style="margin-right: 10px; cursor: pointer;" onclick="toggleSidebar()"></i>
+                <img src="https://via.placeholder.com/30x30?text=PC" alt="Logo" style="margin-right: 10px;">
+                <strong>PuertoCoronel</strong>
+            </a>
+            <div class="ms-auto">
+                <span class="text-white me-3">VICTOR CACERES FUENTES <i class="fas fa-chevron-down"></i></span>
+                <a href="#" class="text-white">Genesys</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header" style="background-color: #004B87; color: white;">
+                <h5 class="mb-3">Menú de navegación</h5>
+                <button class="btn-close btn-close-white" onclick="toggleSidebar()"></button>
+            </div>
+            <div class="sidebar-content">
+                <p class="small text-muted">Seleccione alguna de las siguientes opciones:</p>
+                
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <p class="nav-title">Página de inicio</p>
+
+                <a href="transportistas.html" class="nav-item">
+                    <i class="fas fa-truck"></i> TRANSPORTISTAS
+                </a>
+                <p class="nav-title">Crear un nuevo transportista</p>
+
+                <a href="conductores.html" class="nav-item">
+                    <i class="fas fa-user-tie"></i> CONDUCTOR
+                </a>
+                <p class="nav-title">Crear un nuevo Conductor</p>
+
+                <a href="vehiculos.html" class="nav-item">
+                    <i class="fas fa-car"></i> VEHICULO
+                </a>
+                <p class="nav-title">Crear un nuevo Vehículo</p>
+
+                <a href="solicitud-conductor.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i> SOLICITUD CONDUCTOR
+                </a>
+                <p class="nav-title">Solicitud de enrolamiento conductor</p>
+
+                <a href="solicitud-vehiculo.html" class="nav-item">
+                    <i class="fas fa-file-alt"></i> SOLICITUD VEHICULO
+                </a>
+                <p class="nav-title">Solicitud de enrolamiento vehículo</p>
+
+                <a href="solicitudes-pendientes.html" class="nav-item">
+                    <i class="fas fa-hourglass-half"></i> SOLICITUDES PENDIENTES
+                </a>
+                <p class="nav-title">Formulario permite aprobar o rechazar solicitudes</p>
+
+                <a href="solicitudes-rechazadas.html" class="nav-item">
+                    <i class="fas fa-ban"></i> SOLICITUDES RECHAZADAS
+                </a>
+                <p class="nav-title">Formulario permite ver solicitudes rechazadas</p>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container-fluid p-5">
+                <div class="text-center mb-5">
+                    <h1 class="text-warning mb-4">Bienvenido al Sistema de Enrolamiento</h1>
+                    <p class="text-muted lead">Puerto Coronel - Chile</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-truck fa-3x" style="color: #FF8C00; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Mantenedor Transportistas</h5>
+                                <p class="card-text text-muted">Administra la información de transportistas</p>
+                                <a href="transportistas.html" class="btn" style="background-color: #FF8C00; color: white;">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-user-tie fa-3x" style="color: #FF8C00; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Mantenedor Conductores</h5>
+                                <p class="card-text text-muted">Administra la información de conductores</p>
+                                <a href="conductores.html" class="btn" style="background-color: #FF8C00; color: white;">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-car fa-3x" style="color: #FF8C00; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Mantenedor Vehículos</h5>
+                                <p class="card-text text-muted">Administra la información de vehículos</p>
+                                <a href="vehiculos.html" class="btn" style="background-color: #FF8C00; color: white;">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-file-alt fa-3x" style="color: #0066CC; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Solicitud Conductor</h5>
+                                <p class="card-text text-muted">Formulario de solicitud de enrolamiento</p>
+                                <a href="solicitud-conductor.html" class="btn btn-info">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-file-alt fa-3x" style="color: #0066CC; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Solicitud Vehículo</h5>
+                                <p class="card-text text-muted">Formulario de solicitud de enrolamiento</p>
+                                <a href="solicitud-vehiculo.html" class="btn btn-info">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center">
+                                <i class="fas fa-hourglass-half fa-3x" style="color: #28a745; margin-bottom: 15px;"></i>
+                                <h5 class="card-title">Solicitudes Pendientes</h5>
+                                <p class="card-text text-muted">Autorizar o rechazar solicitudes</p>
+                                <a href="solicitudes-pendientes.html" class="btn btn-success">Ingresar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
