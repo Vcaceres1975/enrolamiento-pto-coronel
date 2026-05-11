@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes Pendientes - Puerto Coronel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #004B87;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bars" style="margin-right: 10px; cursor: pointer;" onclick="toggleSidebar()"></i>
+                <img src="https://via.placeholder.com/30x30?text=PC" alt="Logo" style="margin-right: 10px;">
+                <strong>PuertoCoronel</strong>
+            </a>
+            <div class="ms-auto">
+                <span class="text-white me-3">VICTOR CACERES FUENTES <i class="fas fa-chevron-down"></i></span>
+                <a href="#" class="text-white">Genesys</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header" style="background-color: #004B87; color: white;">
+                <h5 class="mb-3">Menú de navegación</h5>
+                <button class="btn-close btn-close-white" onclick="toggleSidebar()"></button>
+            </div>
+            <div class="sidebar-content">
+                <p class="small text-muted">Seleccione alguna de las siguientes opciones del menú de navegación para acceder al recurso correspondiente:</p>
+                
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+                <p class="nav-title">Página de inicio</p>
+
+                <a href="transportistas.html" class="nav-item">
+                    <i class="fas fa-truck"></i> TRANSPORTISTAS
+                </a>
+                <p class="nav-title">Crear un nuevo transportista</p>
+
+                <a href="conductores.html" class="nav-item">
+                    <i class="fas fa-user-tie"></i> CONDUCTOR
+                </a>
+                <p class="nav-title">Crear un nuevo Conductor</p>
+
+                <a href="vehiculos.html" class="nav-item">
+                    <i class="fas fa-car"></i> VEHICULO
+                </a>
+                <p class="nav-title">Crear un nuevo Vehículo</p>
+
+                <a href="solicitudes-pendientes.html" class="nav-item active">
+                    <i class="fas fa-hourglass-half"></i> SOLICITUDES PENDIENTES
+                </a>
+                <p class="nav-title">Formulario permite aprobar o rechazar solicitudes</p>
+
+                <a href="solicitudes-rechazadas.html" class="nav-item">
+                    <i class="fas fa-ban"></i> SOLICITUDES RECHAZADAS
+                </a>
+                <p class="nav-title">Formulario permite ver solicitudes rechazadas</p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container-fluid p-4">
+                <!-- Header de la sección -->
+                <div class="text-center mb-4">
+                    <h2 class="text-warning">SOLICITUDES PENDIENTES</h2>
+                    <p class="text-info">Administra las solicitudes pendientes del sistema</p>
+                </div>
+
+                <!-- Pestañas -->
+                <div class="nav nav-tabs" id="solicitudesTabs" role="tablist" style="border-bottom: 2px solid #ddd;">
+                    <button class="nav-link active" id="transportista-tab" data-bs-toggle="tab" data-bs-target="#transportista-content" type="button" role="tab" style="background-color: #FF8C00; color: white; border: none;">
+                        TRANSPORTISTA
+                    </button>
+                    <button class="nav-link" id="conductor-tab" data-bs-toggle="tab" data-bs-target="#conductor-content" type="button" role="tab" style="color: #000;">
+                        CONDUCTOR
+                    </button>
+                    <button class="nav-link" id="vehiculo-tab" data-bs-toggle="tab" data-bs-target="#vehiculo-content" type="button" role="tab" style="color: #000;">
+                        VEHÍCULO
+                    </button>
+                    <div class="ms-auto">
+                        <input type="text" class="form-control" id="buscar" placeholder="BUSCAR" style="width: 150px;">
+                    </div>
+                </div>
+
+                <!-- Contenido de pestañas -->
+                <div class="tab-content" id="solicitudesTabContent">
+                    <!-- Pestaña TRANSPORTISTA -->
+                    <div class="tab-pane fade show active" id="transportista-content" role="tabpanel">
+                        <div class="table-responsive mt-4">
+                            <table class="table table-bordered">
+                                <thead style="background-color: #FF8C00; color: white;">
+                                    <tr>
+                                        <th>RUT</th>
+                                        <th>NOMBRE</th>
+                                        <th>DIRECCIÓN</th>
+                                        <th>GIRO</th>
+                                        <th>FONO</th>
+                                        <th>MAIL</th>
+                                        <th>ENTIDAD</th>
+                                        <th>COMUNA</th>
+                                        <th>QUIEN SOLICITA</th>
+                                        <th>FECHA SOLICITUD</th>
+                                        <th>AUTORIZAR</th>
+                                        <th>RECHAZAR</th>
+                                        <th>VER DCTOS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>12.345.678-9</td>
+                                        <td>Transportes ABC</td>
+                                        <td>Calle Principal 123</td>
+                                        <td>Transporte de Carga</td>
+                                        <td>+56 2 2345 6789</td>
+                                        <td>info@transportesabc.cl</td>
+                                        <td>Empresa</td>
+                                        <td>Coronel</td>
+                                        <td>Juan García</td>
+                                        <td>2026-05-10</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>23.456.789-0</td>
+                                        <td>Logística del Sur</td>
+                                        <td>Av. Costanera 456</td>
+                                        <td>Logística Portuaria</td>
+                                        <td>+56 2 3456 7890</td>
+                                        <td>contacto@logisticadelsur.cl</td>
+                                        <td>Empresa</td>
+                                        <td>Coronel</td>
+                                        <td>María López</td>
+                                        <td>2026-05-09</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña CONDUCTOR -->
+                    <div class="tab-pane fade" id="conductor-content" role="tabpanel">
+                        <div class="table-responsive mt-4">
+                            <table class="table table-bordered">
+                                <thead style="background-color: #FF8C00; color: white;">
+                                    <tr>
+                                        <th>RUT</th>
+                                        <th>NOMBRE</th>
+                                        <th>DIRECCIÓN</th>
+                                        <th>TRANSPORTISTA</th>
+                                        <th>FONO</th>
+                                        <th>MAIL</th>
+                                        <th>ENTIDAD</th>
+                                        <th>QUIEN SOLICITA</th>
+                                        <th>FECHA SOLICITUD</th>
+                                        <th>AUTORIZAR</th>
+                                        <th>RECHAZAR</th>
+                                        <th>VER DCTOS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10.123.456-7</td>
+                                        <td>Carlos Morales</td>
+                                        <td>Calle Sur 789</td>
+                                        <td>Transportes ABC</td>
+                                        <td>+56 9 8765 4321</td>
+                                        <td>carlos.morales@email.cl</td>
+                                        <td>Persona Natural</td>
+                                        <td>Transportes ABC</td>
+                                        <td>2026-05-08</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11.234.567-8</td>
+                                        <td>Roberto Sánchez</td>
+                                        <td>Avenida Norte 321</td>
+                                        <td>Logística del Sur</td>
+                                        <td>+56 9 9876 5432</td>
+                                        <td>rsanchez@email.cl</td>
+                                        <td>Persona Natural</td>
+                                        <td>Logística del Sur</td>
+                                        <td>2026-05-07</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>12.345.678-9</td>
+                                        <td>Pedro González</td>
+                                        <td>Calle Este 654</td>
+                                        <td>Transportes ABC</td>
+                                        <td>+56 9 7654 3210</td>
+                                        <td>pgonzalez@email.cl</td>
+                                        <td>Persona Natural</td>
+                                        <td>Transportes ABC</td>
+                                        <td>2026-05-06</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña VEHÍCULO -->
+                    <div class="tab-pane fade" id="vehiculo-content" role="tabpanel">
+                        <div class="table-responsive mt-4">
+                            <table class="table table-bordered">
+                                <thead style="background-color: #FF8C00; color: white;">
+                                    <tr>
+                                        <th>PATENTE</th>
+                                        <th>NOMBRE</th>
+                                        <th>TIPO</th>
+                                        <th>AÑO</th>
+                                        <th>MARCA</th>
+                                        <th>MODELO</th>
+                                        <th>NRO EJES</th>
+                                        <th>PESO CARGA</th>
+                                        <th>QUIEN SOLICITA</th>
+                                        <th>FECHA SOLICITUD</th>
+                                        <th>AUTORIZAR</th>
+                                        <th>RECHAZAR</th>
+                                        <th>VER DCTOS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CQRP-12</td>
+                                        <td>Camión Volvo FH</td>
+                                        <td>Camión de Carga</td>
+                                        <td>2020</td>
+                                        <td>Volvo</td>
+                                        <td>FH16</td>
+                                        <td>3</td>
+                                        <td>25 ton</td>
+                                        <td>Transportes ABC</td>
+                                        <td>2026-05-10</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>LTLS-45</td>
+                                        <td>Camión Scania P</td>
+                                        <td>Camión de Carga</td>
+                                        <td>2021</td>
+                                        <td>Scania</td>
+                                        <td>P380</td>
+                                        <td>3</td>
+                                        <td>27 ton</td>
+                                        <td>Logística del Sur</td>
+                                        <td>2026-05-09</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SPRM-78</td>
+                                        <td>Furgón Mercedes</td>
+                                        <td>Furgón</td>
+                                        <td>2019</td>
+                                        <td>Mercedes-Benz</td>
+                                        <td>Sprinter</td>
+                                        <td>2</td>
+                                        <td>5 ton</td>
+                                        <td>Transportes ABC</td>
+                                        <td>2026-05-08</td>
+                                        <td><button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalAutorizar"><i class="fas fa-check"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalRechazar"><i class="fas fa-times"></i></button></td>
+                                        <td><button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#modalDocumentos"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Autorizar -->
+    <div class="modal fade" id="modalAutorizar" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #FF8C00; color: white;">
+                    <h5 class="modal-title">Autorizar Solicitud</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>¿Deseas autorizar esta solicitud?</strong></p>
+                    <div class="mb-3">
+                        <label for="comentariosAutorizar" class="form-label">Comentarios adicionales (opcional):</label>
+                        <textarea class="form-control" id="comentariosAutorizar" rows="3" placeholder="Ingresa comentarios..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn" style="background-color: #FF8C00; color: white;">Autorizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Rechazar -->
+    <div class="modal fade" id="modalRechazar" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #DC3545; color: white;">
+                    <h5 class="modal-title">Rechazar Solicitud</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>¿Deseas rechazar esta solicitud?</strong></p>
+                    <div class="mb-3">
+                        <label for="razonRechazo" class="form-label">Razón del rechazo <span class="text-danger">*</span>:</label>
+                        <select class="form-select" id="razonRechazo" required>
+                            <option value="">Selecciona una razón...</option>
+                            <option value="Documentos incompletos">Documentos incompletos</option>
+                            <option value="Información inconsistente">Información inconsistente</option>
+                            <option value="Datos no válidos">Datos no válidos</option>
+                            <option value="Incumplimiento de requisitos">Incumplimiento de requisitos</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="comentariosRechazo" class="form-label">Comentarios adicionales (opcional):</label>
+                        <textarea class="form-control" id="comentariosRechazo" rows="3" placeholder="Ingresa comentarios..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger">Rechazar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Documentos -->
+    <div class="modal fade" id="modalDocumentos" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #0066CC; color: white;">
+                    <h5 class="modal-title">Documentos Adjuntos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <img src="https://via.placeholder.com/200x150?text=Documento+1" class="img-fluid" alt="Documento 1">
+                            <p class="text-center mt-2">Documento 1</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <img src="https://via.placeholder.com/200x150?text=Documento+2" class="img-fluid" alt="Documento 2">
+                            <p class="text-center mt-2">Documento 2</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <img src="https://via.placeholder.com/200x150?text=Documento+3" class="img-fluid" alt="Documento 3">
+                            <p class="text-center mt-2">Documento 3</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <img src="https://via.placeholder.com/200x150?text=Documento+4" class="img-fluid" alt="Documento 4">
+                            <p class="text-center mt-2">Documento 4</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // Buscar en tabla
+        document.getElementById('buscar').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const tables = document.querySelectorAll('table tbody tr');
+            
+            tables.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
